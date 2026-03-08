@@ -19,16 +19,25 @@ Connapse provides container-based document organization, hybrid search (vector +
 
 ## Wiki Pages
 
+**Getting Started**
 - [[Getting Started]] -- Prerequisites, Docker Compose quickstart, first walkthrough
-- [[Deployment Guide]] -- Services, environment variables, volumes, production hardening
+
+**Guides**
+- [[Connectors Guide]] -- All 5 connector types, configuration, sync behavior
+- [[Search and AI Configuration]] -- Search modes, embedding providers, LLM setup, chunking
+- [[User Management]] -- Registration, roles, settings reference, troubleshooting
+- [[AWS SSO Setup]] -- AWS IAM Identity Center device authorization setup
+- [[Azure AD Setup]] -- Azure AD OAuth2 + PKCE configuration
+
+**Reference**
+- [[API Reference]] -- All 51 REST endpoints with request/response examples
 - [[CLI Reference]] -- Full command reference with all flags and options
 - [[MCP Integration]] -- MCP tools, parameters, and Claude Desktop configuration
+- [[Deployment Guide]] -- Services, environment variables, volumes, production hardening
 
 ## Links
 
 - [Source Code](https://github.com/Destrayon/Connapse)
-- [API Reference](https://github.com/Destrayon/Connapse/blob/main/docs/api.md)
 - [Architecture Guide](https://github.com/Destrayon/Connapse/blob/main/docs/architecture.md)
-- [Connectors Guide](https://github.com/Destrayon/Connapse/blob/main/docs/connectors.md)
 - [Security Policy](https://github.com/Destrayon/Connapse/blob/main/SECURITY.md)
 - [Contributing](https://github.com/Destrayon/Connapse/blob/main/CONTRIBUTING.md)

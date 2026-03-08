@@ -2,9 +2,18 @@
 
 - [[Home]]
 - [[Getting Started]]
-- [[Deployment Guide]]
+- [[Connectors Guide]]
+- [[Search and AI Configuration]]
+- [[User Management]]
+- [[API Reference]]
 - [[CLI Reference]]
 - [[MCP Integration]]
+- [[Deployment Guide]]
+
+**Cloud Identity**
+
+- [[AWS SSO Setup]]
+- [[Azure AD Setup]]
 
 **Resources**
 
