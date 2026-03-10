@@ -1,4 +1,6 @@
-# Connapse
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3ef2bd5b-372b-458e-97b8-9db3500c37a6" alt="Connapse Logo" width="400">
+</p>
 
 **Open-source AI-powered knowledge management platform. Transform documents into searchable knowledge for AI agents.**
 
