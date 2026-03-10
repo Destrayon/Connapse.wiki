@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3ef2bd5b-372b-458e-97b8-9db3500c37a6" alt="Connapse Logo" width="550">
+  <img src="https://github.com/user-attachments/assets/f2ba59b5-1ffe-4714-a220-8372f0097b0e" alt="Connapse Logo" width="550">
 </p>
 
 **Open-source AI-powered knowledge management platform. Transform documents into searchable knowledge for AI agents.**
