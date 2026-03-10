@@ -42,6 +42,9 @@ Connapse runs as a set of Docker containers orchestrated by Docker Compose.
 | `Knowledge__Storage__MinIO__SecretKey` | (from MINIO_ROOT_PASSWORD) | MinIO secret key |
 | `Knowledge__Storage__MinIO__UseSSL` | `false` | MinIO SSL toggle |
 | `Knowledge__Embedding__BaseUrl` | `http://ollama:11434` | Ollama embedding endpoint |
+| `Knowledge__Search__FusionMethod` | `ConvexCombination` | Score fusion method (`ConvexCombination` or `DBSF`) |
+| `Knowledge__Search__FusionAlpha` | `0.5` | Semantic vs keyword weight (0.0-1.0) |
+| `Knowledge__Search__AutoCut` | `false` | Trim results after largest score gap |
 
 ### Cloud Identity (Optional)
 

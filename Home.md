@@ -8,7 +8,7 @@ Connapse provides container-based document organization, hybrid search (vector +
 
 - **Container-Based Organization** -- Isolated projects with S3-like folder hierarchies
 - **5 Connector Types** -- MinIO (default), Filesystem (live watch), S3, Azure Blob, InMemory (ephemeral)
-- **Hybrid Search** -- Vector similarity + keyword full-text with Reciprocal Rank Fusion and cross-model support
+- **Hybrid Search** -- Vector similarity + keyword full-text with Convex Combination score fusion, AutoCut, and cross-model support
 - **Multi-Format Ingestion** -- PDF, Office documents (DOCX, PPTX), Markdown, plain text, CSV, JSON, XML, YAML
 - **Real-Time Processing** -- Background ingestion with live progress updates via SignalR
 - **Multi-Provider AI** -- Embeddings (Ollama, OpenAI, Azure OpenAI) + LLM (Ollama, OpenAI, Azure OpenAI, Anthropic)

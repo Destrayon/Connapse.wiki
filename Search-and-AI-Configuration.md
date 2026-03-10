@@ -8,7 +8,7 @@ This guide covers search modes, embedding providers, and LLM provider setup.
 |------|-------------|----------|
 | **Semantic** | Vector similarity using embeddings | Conceptual queries ("how does authentication work?") |
 | **Keyword** | Full-text search using PostgreSQL tsvector | Exact terms ("API key configuration error") |
-| **Hybrid** | Both combined with Reciprocal Rank Fusion | Most queries (default, recommended) |
+| **Hybrid** | Both combined with score fusion | Most queries (default, recommended) |
 
 ### Hybrid Search Pipeline
 
@@ -21,15 +21,50 @@ User Query
   +-- Keyword Search (PostgreSQL tsvector + GIN index)
   |     Returns top-K by ts_rank
   |
-  +-- RRF Fusion (Reciprocal Rank Fusion, k=60)
-  |     Combines both result sets: score = sum(1 / (k + rank))
+  +-- Score Fusion (Convex Combination or DBSF)
+  |     Min-max normalizes inputs independently, then:
+  |     score = alpha * normVector + (1 - alpha) * normKeyword
   |
   +-- (Optional) Cross-Encoder Reranking
   |     Rescores top results with query-chunk similarity model
   |
-  +-- MinScore Filter (default 0.5)
+  +-- MinScore Filter -> AutoCut -> TopK Limit
         Returns final results
 ```
+
+### Fusion Methods
+
+Connapse offers two score fusion methods for hybrid search:
+
+| Method | Description | When to Use |
+|--------|-------------|-------------|
+| **Convex Combination** (default) | Min-max normalizes each retriever's scores to [0,1], then alpha-weighted sum | General purpose, predictable behavior |
+| **DBSF** | Distribution-Based Score Fusion — normalizes using mean ± 3σ instead of min-max | When outlier scores compress other results |
+
+**Fusion Alpha** controls the balance between semantic and keyword results:
+- `1.0` = semantic only (keyword hits score 0)
+- `0.5` = equal weight (default)
+- `0.0` = keyword only (semantic hits score 0)
+
+### AutoCut
+
+When enabled, AutoCut automatically trims results after the largest score gap, keeping only the top relevance cluster. Applied after MinScore filter, before TopK limit.
+
+**How it works:**
+1. Finds the two largest gaps between consecutive scores (sorted descending)
+2. Only cuts if the largest gap is **meaningful** (>10% of total score range) **AND dominant** (>2× the second-largest gap)
+3. Prevents false cuts on evenly-spaced score distributions
+
+### Cross-Encoder Reranking
+
+Cross-encoder models score (query, document) pairs directly, producing more accurate relevance rankings than fusion alone. All supported providers return [0,1] relevance scores used directly (no additional normalization).
+
+| Provider | Example Model | Notes |
+|----------|--------------|-------|
+| **TEI** | `BAAI/bge-reranker-large` | Self-hosted via HuggingFace Text Embeddings Inference. Requires Base URL. |
+| **Cohere** | `rerank-v3.5` | Cloud API. Requires API key. |
+| **Jina** | `jina-reranker-v3` | Cloud API. Requires API key. |
+| **Azure AI Foundry** | (deployment-specific) | Cloud API. Requires Base URL + API key. |
 
 ### Cross-Model Search
 
@@ -53,11 +88,16 @@ Configure via **Settings > Search** in the Web UI or the API:
 |---------|---------|-------------|
 | Mode | `Hybrid` | Default search mode |
 | TopK | `10` | Number of results returned |
-| MinimumScore | `0.5` | Minimum similarity threshold (0.0-1.0) |
-| RerankerStrategy | `RRF` | `RRF` or `CrossEncoder` |
+| MinimumScore | `0` | Minimum similarity threshold (0.0-1.0). Set to 0 by default -- TopK is the primary result limiter. |
+| FusionMethod | `ConvexCombination` | `ConvexCombination` or `DBSF` |
+| FusionAlpha | `0.5` | Semantic weight for fusion (0.0 = keyword only, 1.0 = semantic only) |
+| AutoCut | `false` | Trim results after largest score gap |
+| Reranker | `None` | `None` or `CrossEncoder` |
 | EnableCrossModelSearch | `false` | Auto-override to Hybrid when legacy vectors exist |
 | CrossEncoderModel | -- | Model name for cross-encoder reranking |
-| CrossEncoderTopK | `10` | Number of results to rescore |
+| CrossEncoderProvider | `TEI` | `TEI`, `Cohere`, `Jina`, or `AzureAIFoundry` |
+| CrossEncoderTopN | `0` | Results to rescore (0 = all) |
+| CrossEncoderTimeoutSeconds | `30` | Reranker request timeout |
 
 ---
 
